@@ -74,6 +74,7 @@ int knapsack()
 		left.idx++;
 		left.curW+=item[u.idx];
 		if(left.curW<=c1){
+			//中间随时更新bestW，认可“后面物品全都不选”也是一个有效解，为了更早拿到更好的解，增强剪枝
 			if(left.curW>bestW) bestW=left.curW;
 			left.bound=calBound(left.curW,left.idx);
 			if(left.bound>bestW) q.push(left);
@@ -97,9 +98,11 @@ int main()
 		cin>>item[i];
 		total+=item[i];
 	}
+	if(total>c1+c2) cout<<"No solution\n";
+	
 	int ans=knapsack();
-	//无解的两种情况：一是货物总重量超过了两艘船的总载重，二是没有找到第一艘船的最优解货物全部放在船2但total>c2
-	if((total>c1+c2)&&(ans==&&total>c2)) cout<<"No solution\n";
-	else cout<<ans<<" "<<(total-ans)<<endl;
+	int rest=total-ans;
+	if(rest<=c2) cout<<ans<<" "<<(total-ans)<<"\n";
+	else cout<<"No solution\n";
 	return 0;
 }
