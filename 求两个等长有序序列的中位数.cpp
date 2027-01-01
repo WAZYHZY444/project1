@@ -21,8 +21,8 @@ double function(int a[],int astart,int aend,int b[],int bstart,int bend)
 		
 		if(a[amid]<b[bmid]){
 			if(len%2==0){  //剩下偶数个序列
-				//当当前长度为偶数时，mid会向前靠一个，所以a就要去掉包括中位数的后半部分，
-				//b去掉不包含中位数的前半部分，这样就能保证下一层次两个序列长度相同
+				//当当前长度为偶数时，mid会向前靠一个，所以a就要去掉包括中位数的前半部分，
+				//b去掉不包含中位数的后半部分，这样就能保证下一层次两个序列长度相同
 				return function(a,amid+1,aend,b,bstart,bmid);
 			}else{
 				return function(a,amid,aend,b,bstart,bmid);
