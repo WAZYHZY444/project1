@@ -7,10 +7,10 @@ const int MAXN=20;
 int n;  //顶点数
 int m;  //颜色数目
 int a[MAXN][MAXN];  //邻接矩阵
-int x[MAXN]; //解向量x[i]顶点i的颜色
+int x[MAXN]; //解向量x[i]顶点i的颜色（全局数组会自动初始化为0）
 int sum;  //着色方案总数
 
-bool ok(int k)
+bool ok(int k)   //检查和k邻接的顶点的颜色x[j]是不是和顶点k颜色x[k]相同
 {
 	for(int j=1;j<k;j++){
 		if(a[j][k]&&x[j]==x[k]) return false;
@@ -22,11 +22,12 @@ void backTrack(int t)
 {
 	if(t>n){
 		sum++;
-	}else{
-		for(int i=1;i<=n;i++){
-			x[t]=i;
-			if(ok(t)) backTrack(t+1);
-		}
+		return;
+	}
+	for(int i=1;i<=m;i++){
+		x[t]=i;
+		if(ok(t)) backTrack(t+1);
+		x[i]=0;
 	}
 }
 
